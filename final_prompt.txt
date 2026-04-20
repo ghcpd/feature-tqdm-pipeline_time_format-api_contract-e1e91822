@@ -1,0 +1,48 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: tqdm/tqdm
+- Local repo: /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-opus-4.6_qyfb_kn7/repo  (read & edit files here)
+- Docker container: bugbash-5c3b4091  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Time display changed format after recent update
+
+I just updated tqdm to the latest version and noticed that the elapsed/remaining time shown in progress bars looks different when a long task runs for more than a day.
+
+Previously when I had a big data processing job that ran for, say, around 66 hours, the progress bar would show something like `66:08:33` for the elapsed time. Now it shows `2d 18:08:33` instead. This breaks my log parsing scripts that expect the old HH:MM:SS format — they split on `:` and expect exactly 2 or 3 parts.
+
+I'm not totally sure what happened, maybe a dependency changed how time formatting works? Or maybe there's a new locale setting being picked up? I'm running Python 3.8 on Ubuntu 20.04. I haven't changed anything else in my environment.
+
+This is pretty annoying because I have monitoring dashboards that scrape tqdm output from our batch processing logs, and they're all showing parse errors now. The jobs that run under 24 hours still look fine — it's only the really long ones that changed.
+
+I'm wondering if this was an intentional change? If so, it would be great if there was a way to opt out and keep the old format. Our whole alerting pipeline depends on the time format being consistent.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-5c3b4091 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-opus-4.6_qyfb_kn7/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-5c3b4091 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_interval -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-opus-4.6_qyfb_kn7/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-opus-4.6_qyfb_kn7/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-5c3b4091 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_interval -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-opus-4.6_qyfb_kn7/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
