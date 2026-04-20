@@ -1,0 +1,360 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `9217efe5-355e-4fe8-a494-23744a9e6283`  
+> - **Started:** 4/20/2026, 7:56:52 AM  
+> - **Duration:** 51s  
+> - **Exported:** 4/20/2026, 7:57:43 AM  
+
+---
+
+<sub>⏱️ 2s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_947bdefb.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_947bdefb.txt.**
+
+/tmp/prompt_947bdefb.txt
+
+<details>
+<summary>49 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: tqdm/tqdm
+7. - Local repo: /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo  (read & edit files here)
+8. - Docker container: bugbash-d710d36f  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Time display changed format after recent update
+12. 
+13. I just updated tqdm to the latest version and noticed that the elapsed/remaining time shown in progress bars looks different when a long task runs for more than a day.
+14. 
+15. Previously when I had a big data processing job that ran for, say, around 66 hours, the progress bar would show something like `66:08:33` for the elapsed time. Now it shows `2d 18:08:33` instead. This breaks my log parsing scripts that expect the old HH:MM:SS format — they split on `:` and expect exactly 2 or 3 parts.
+16. 
+17. I'm not totally sure what happened, maybe a dependency changed how time formatting works? Or maybe there's a new locale setting being picked up? I'm running Python 3.8 on Ubuntu 20.04. I haven't changed anything else in my environment.
+18. 
+19. This is pretty annoying because I have monitoring dashboards that scrape tqdm output from our batch processing logs, and they're all showing parse errors now. The jobs that run under 24 hours still look fine — it's only the really long ones that changed.
+20. 
+21. I'm wondering if this was an intentional change? If so, it would be great if there was a way to opt out and keep the old format. Our whole alerting pipeline depends on the time format being consistent.
+22. 
+23. ## Setup (if needed)
+24. ```bash
+25. docker exec bugbash-d710d36f bash -c "cd /repo && pip install -e ."
+26. ```
+27. 
+28. ## Testing
+29. Files are bind-mounted — edits in /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo are immediately visible
+30. in the container. No sync step is needed.
+31. ```bash
+32. docker exec bugbash-d710d36f bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_interval -xvs"
+33. ```
+34. 
+35. ## Workflow
+36. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo.
+37.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+38. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+39. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo.
+40. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+41.    docker exec bugbash-d710d36f bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_interval -xvs"
+42. 5. **Iterate** until all tests pass.
+43. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo && git diff` to output the final patch.
+44. 
+45. IMPORTANT:
+46. - Only modify files necessary to fix the bug.
+47. - Do NOT refactor or change unrelated code.
+48. - Ensure ALL existing tests still pass.
+49.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm**
+
+"format_interval" (/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm)
+
+```
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py
+```
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py**
+
+"format_interval" (/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py)
+
+<details>
+<summary>65 matches</summary>
+
+```
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py:404:    def format_interval(t):
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-405-        """
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-406-        Formats a number of seconds as a clock time, [Dd ][H:]MM:SS
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-407-
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-408-        Parameters
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-409-        ----------
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-410-        t  : int
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-411-            Number of seconds.
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-412-
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-413-        Returns
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-414-        -------
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-415-        out  : str
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-416-            [Dd ][H:]MM:SS
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-417-        """
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-418-        sign = '-' if t < 0 else ''
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-419-        mins, s = divmod(abs(int(t)), 60)
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-420-        h, m = divmod(mins, 60)
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-421-        d, h = divmod(h, 24)
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-422-        if d:
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-423-            return f'{sign}{d:d}d {h:d}:{m:02d}:{s:02d}'
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-424-        return f'{sign}{h:d}:{m:02d}:{s:02d}' if h else f'{sign}{m:02d}:{s:02d}'
+--
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py:553:        elapsed_str = tqdm.format_interval(elapsed)
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-554-
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-555-        # if unspecified, attempt to use rate = average speed
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-556-        # (we allow manual override since predicting time is an arcane art)
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-557-        if rate is None and elapsed:
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-558-            rate = (n - initial) / elapsed
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-559-        inv_rate = 1 / rate if rate else None
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-560-        format_sizeof = tqdm.format_sizeof
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-561-        rate_noinv_fmt = ((format_sizeof(rate) if unit_scale else f'{rate:5.2f}')
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-562-                          if rate else '?') + unit + '/s'
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-563-        rate_inv_fmt = (
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-564-            (format_sizeof(inv_rate) if unit_scale else f'{inv_rate:5.2f}')
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-565-            if inv_rate else '?') + 's/' + unit
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-566-        rate_fmt = rate_inv_fmt if inv_rate and inv_rate > 1 else rate_noinv_fmt
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-567-
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-568-        if unit_scale:
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-569-            n_fmt = format_sizeof(n, divisor=unit_divisor)
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-570-            total_fmt = format_sizeof(total, divisor=unit_divisor) if total is not None else '?'
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-571-        else:
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-572-            n_fmt = str(n)
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-573-            total_fmt = str(total) if total is not None else '?'
+--
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py:581:        remaining_str = tqdm.format_interval(remaining) if rate else '?'
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-582-        try:
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-583-            eta_dt = (datetime.now() + timedelta(seconds=remaining)
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-584-                      if rate and total else datetime.fromtimestamp(0, timezone.utc))
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-585-        except OverflowError:
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-586-            eta_dt = datetime.max
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-587-
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-588-        # format the stats displayed to the left and right sides of the bar
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-589-        if prefix:
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-590-            # old prefix setup work around
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-591-            bool_prefix_colon_already = (prefix[-2:] == ": ")
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-592-            l_bar = prefix if bool_prefix_colon_already else prefix + ": "
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-593-        else:
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-594-            l_bar = ''
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-595-
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-596-        r_bar = f'| {n_fmt}/{total_fmt} [{elapsed_str}<{remaining_str}, {rate_fmt}{postfix}]'
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-597-
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-598-        # Custom bar formatting
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-599-        # Populate a dict with all available progress indicators
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-600-        format_dict = {
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py-601-            # slight extension of self.format_dict
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+The issue is clear. The `format_interval` function was changed to show `Xd H:MM:SS` format for durations over 1 day, but the old format was `HH:MM:SS` (total hours). Let me fix it:
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py.**
+
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py
+
+```
+File /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### 💬 Copilot
+
+Also update the docstring to match:
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py.**
+
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py
+
+```
+File /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py.**
+
+/tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py
+
+```
+File /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo/tqdm/std.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### 💬 Copilot
+
+Now run the tests:
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `bash`
+
+**Run test_format_interval tests**
+
+$ docker exec bugbash-d710d36f bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_interval -xvs" 2>&1
+
+<details>
+<summary>18 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: nbval-0.11.0, timeout-2.4.0, asyncio-0.24.0, cov-5.0.0
+timeout: 30.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=strict, default_loop_scope=function
+collecting ... collected 1 item
+
+tests/tests_tqdm.py::test_format_interval PASSED
+
+============================== slowest durations ===============================
+0.00s setup    tests/tests_tqdm.py::test_format_interval
+0.00s teardown tests/tests_tqdm.py::test_format_interval
+0.00s call     tests/tests_tqdm.py::test_format_interval
+============================== 1 passed in 0.24s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+All tests pass. Let me show the final diff:
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-tqdm-pipeline_time_format-api_contract-e1e91822_claude-sonnet-4.6_iuaki531/repo && git diff
+
+<details>
+<summary>29 lines</summary>
+
+```diff
+diff --git a/tqdm/std.py b/tqdm/std.py
+index 14470f4..41d1aa1 100644
+--- a/tqdm/std.py
++++ b/tqdm/std.py
+@@ -403,7 +403,7 @@ class tqdm(Comparable):
+     @staticmethod
+     def format_interval(t):
+         """
+-        Formats a number of seconds as a clock time, [Dd ][H:]MM:SS
++        Formats a number of seconds as a clock time, [H:]MM:SS
+ 
+         Parameters
+         ----------
+@@ -413,14 +413,14 @@ class tqdm(Comparable):
+         Returns
+         -------
+         out  : str
+-            [Dd ][H:]MM:SS
++            [H:]MM:SS
+         """
+         sign = '-' if t < 0 else ''
+         mins, s = divmod(abs(int(t)), 60)
+         h, m = divmod(mins, 60)
+         d, h = divmod(h, 24)
+         if d:
+-            return f'{sign}{d:d}d {h:d}:{m:02d}:{s:02d}'
++            return f'{sign}{d * 24 + h:d}:{m:02d}:{s:02d}'
+         return f'{sign}{h:d}:{m:02d}:{s:02d}' if h else f'{sign}{m:02d}:{s:02d}'
+ 
+     @staticmethod
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### 💬 Copilot
+
+**Fix**: Reverted `format_interval` to use total hours (`H:MM:SS`) instead of the `Xd H:MM:SS` day-prefixed format. For a 66-hour job, it now correctly shows `66:08:33` instead of `2d 18:08:33`, restoring backward compatibility for log-parsing pipelines.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
